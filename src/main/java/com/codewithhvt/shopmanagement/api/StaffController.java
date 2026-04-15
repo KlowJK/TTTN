@@ -26,7 +26,6 @@ public class StaffController {
             @ParameterObject
             @Valid
             StaffRequest staffRequest) {
-        System.out.println("Status received: " + staffRequest.getStatus());
         return staffService.findStaff(staffRequest);
     }
 

@@ -43,7 +43,7 @@ public class HelpService {
   }
 
     public String insertHelp(AddHelpRequest request) {
-        Staff staff = staffRepository.findById(request.getParentHelpId()).orElseThrow(() ->  new RuntimeException("Staff not found"));
+        Staff staff = staffRepository.findById(request.getStaffId()).orElseThrow(() ->  new RuntimeException("Staff not found"));
 
         Help parentHelp = null;
         if(request.getParentHelpId() != null) {
@@ -63,7 +63,7 @@ public class HelpService {
     }
 
     public String updateHelp(AddHelpRequest request) {
-        Staff staff = staffRepository.findById(request.getParentHelpId()).orElseThrow(()-> new RuntimeException("Staff not found"));
+        Staff staff = staffRepository.findById(request.getStaffId()).orElseThrow(()-> new RuntimeException("Staff not found"));
 
         Help existingHelp = helpRepository.findById(request.getHelpId()).orElseThrow(() -> new RuntimeException("Help not found"));
 
